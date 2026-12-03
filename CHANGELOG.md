@@ -17,7 +17,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ### Changed
 
-- Dependencies brought up to date: Clang 23 from LLVM's apt repository (was Debian's Clang 19), Node 26 LTS for the web build and CI (was 22), Gson 2.15, TanStack Query 5.105.1. The excluded test cases were regenerated with the new toolchain. TypeScript 6.0 (7 waits on typescript-eslint support).
+- Dependencies brought up to date: Clang 23 from LLVM's apt repository (was Debian's Clang 19), Node 26 LTS for the web build and CI (was 22), Gson 2.15, TanStack Query 5.105.1. The excluded test cases were regenerated with the new toolchain. TypeScript 7.0 typechecks and builds the web app; TypeScript 6 stays installed as `typescript`, through Microsoft's `@typescript/typescript6` compatibility package, for typescript-eslint and openapi-typescript, which need the compiler API that 7.0 doesn't have yet.
 
 ### Fixed
 

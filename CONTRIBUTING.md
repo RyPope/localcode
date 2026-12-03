@@ -48,6 +48,7 @@ make dev-web   # optional: hot-reloading UI on http://localhost:5173 against the
 - **Runner changes** need a test in `runner/tests` for every language they affect.
 - **API contract.** Responses are `TypedDict`s in `backend/localcode/services/models.py`. After changing one, run `make api-types` and commit `web/openapi.json` and `web/src/generated/`; CI fails if they're stale. Never edit generated files by hand.
 - **Frontend.** Server state goes through TanStack Query, page filters belong in the URL (`useQueryParams`), and stateful logic goes in hooks rather than page components. Styles go in `theme.css` (shared primitives) or a co-located CSS Module; inline `style` is only for values computed at runtime.
+- **Two TypeScripts.** `web/` has TypeScript 7 as `typescript7` (`npm run typecheck` and `build` use its `tsc`) and TypeScript 6 as `typescript`, for typescript-eslint and openapi-typescript. Don't call a bare `tsc`: that name can link to either. Remove the TypeScript 6 alias once typescript-eslint supports TypeScript 7.
 - **user.db is precious.** Schema changes go through a new entry in `USER_MIGRATIONS` (`backend/localcode/db.py`); never edit an existing migration.
 - **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`).
 - **UI changes** include before/after screenshots in the PR. If README images change, regenerate them with `make screenshots`.
