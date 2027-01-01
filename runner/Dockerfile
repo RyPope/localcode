@@ -1,5 +1,5 @@
 # Pinned toolchains: every localcode user judges against exactly these versions.
-FROM python:3.14.10-slim-trixie AS runtime
+FROM python:3.14.11-slim-trixie AS runtime
 
 # Clang comes from LLVM's own apt repository (Debian's is a few majors behind). Its signing key is
 # pinned by checksum; the fingerprint is 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421.
